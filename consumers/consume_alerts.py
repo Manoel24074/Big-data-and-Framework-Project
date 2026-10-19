@@ -1,27 +1,42 @@
+"""Part A.2 - alerts notifier: group alerts-notifier, manual commit, cooperative-sticky."""
+import argparse
 import json
-from confluent_kafka import Consumer, KafkaError
-from config import KAFKA_CONFIG
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for `import config`
+
+from confluent_kafka import Consumer, KafkaException
+from config import BOOTSTRAP_SERVERS, TOPIC_ALERTS, ALERTS_GROUP
 
 
-def run_alerts_consumer():
-    conf = {
-        **KAFKA_CONFIG,
-        'group.id': 'alerts-notifier',
-        'auto.offset.reset': 'latest',
-        'enable.auto.commit': False,  # Commit manuel requis par le sujet
-        'partition.assignment.strategy': 'cooperative-sticky'  # Stratégie exigée
-    }
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--name", default="notifier", help="label for this instance in the logs")
+    name = parser.parse_args().name
 
-    consumer = Consumer(conf)
-    topic = 'alerts'  # Consomme depuis le topic des alertes
+    consumer = Consumer({
+        "bootstrap.servers": BOOTSTRAP_SERVERS,
+        "group.id": ALERTS_GROUP,
+        "partition.assignment.strategy": "cooperative-sticky",
+        "enable.auto.commit": False,      # we commit manually, after handling the alert
+        "auto.offset.reset": "earliest",
+        "session.timeout.ms": 10000,      # a killed instance is detected within ~10 s
+    })
 
-    # Optionnel : Afficher l'assignation des partitions pour les tests (requis par le sujet)
-    def print_assignment(consumer, partitions):
-        print(f"[REBALANCE] Nouvelles partitions assignées : {[p.partition for p in partitions]}")
+    def parts(ps):
+        return sorted(p.partition for p in ps)
 
-    consumer.subscribe([topic], on_assign=print_assignment,
-                       on_revoke=lambda c, p: print("[REBALANCE] Partitions révoquées"))
-    print(f"Alerts Notifier démarré. En écoute sur le topic '{topic}'...")
+    def on_assign(c, ps):
+        c.incremental_assign(ps)  # cooperative protocol: incremental, not full assign
+        print(f"[{name}] ASSIGNED +{parts(ps)} -> owns {parts(c.assignment())}", flush=True)
+
+    def on_revoke(c, ps):
+        c.incremental_unassign(ps)
+        print(f"[{name}] REVOKED  -{parts(ps)} -> owns {parts(c.assignment())}", flush=True)
+
+    consumer.subscribe([TOPIC_ALERTS], on_assign=on_assign, on_revoke=on_revoke)
+    print(f"[{name}] started, group={ALERTS_GROUP}, topic={TOPIC_ALERTS}", flush=True)
 
     try:
         while True:
@@ -29,27 +44,31 @@ def run_alerts_consumer():
             if msg is None:
                 continue
             if msg.error():
-                if msg.error().code() == KafkaError._PARTITION_EOF:
-                    continue
-                else:
-                    print(f"Erreur Kafka : {msg.error()}")
+                print(f"[{name}] Kafka error: {msg.error()}", flush=True)
+                if msg.error().fatal():
                     break
+                continue
 
-            # Traitement de l'alerte
-            alert_data = json.loads(msg.value().decode('utf-8'))
-            vehicle_id = alert_data.get('vehicle_id', 'UNKNOWN')
-            alerts = alert_data.get('alerts', [])
+            # --- handle the alert ---
+            try:
+                a = json.loads(msg.value())
+                print(f"[{name}] ALERT {a.get('alert_type')} vehicle={a.get('vehicle_id')} "
+                      f"region={a.get('region')} id={a.get('alert_id')} details={a.get('details')} "
+                      f"(partition {msg.partition()}, offset {msg.offset()})", flush=True)
+            except json.JSONDecodeError:
+                print(f"[{name}] malformed alert skipped (partition {msg.partition()}, "
+                      f"offset {msg.offset()})", flush=True)
 
-            print(f"[ALERTE REÇUE] Véhicule {vehicle_id} -> {alerts}")
-
-            # Commit manuel de l'offset après traitement réussi (requis)
-            consumer.commit(msg, asynchronous=False)
-
+            # --- commit only AFTER the alert is handled (at-least-once) ---
+            try:
+                consumer.commit(message=msg, asynchronous=False)
+            except KafkaException as e:
+                print(f"[{name}] commit failed (rebalance?): {e}", flush=True)
     except KeyboardInterrupt:
         pass
     finally:
-        consumer.close()
+        consumer.close()  # leaves the group cleanly
 
 
 if __name__ == "__main__":
-    run_alerts_consumer()
+    main()
