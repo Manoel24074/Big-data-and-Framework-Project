@@ -56,7 +56,7 @@ UNKNOWN_REGION = "UNKNOWN"
 
 # ---------------------------------------------------------------- Quality gate / lag monitor
 # PROVISIONAL values: Part C.1 and D.2 owner must justify (or change) them in the report.
-QUALITY_MIN_ROWS = 100
+QUALITY_MIN_ROWS = 1000
 QUALITY_MAX_DUPLICATE_PCT = 0.5
 QUALITY_MAX_UNKNOWN_PCT = 5.0
 LAG_THRESHOLD = 500              # total messages behind, group alerts-notifier
