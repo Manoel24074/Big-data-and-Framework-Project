@@ -22,11 +22,12 @@ from pyspark.sql import SparkSession, Window, functions as F
 from pyspark.sql.types import (StructType, StructField, StringType, DoubleType,
                                BooleanType, LongType)
 
-from config import (BOOTSTRAP_SERVERS, TOPIC_EVENTS, TOPIC_CATALOG, TOPIC_ALERTS, TOPIC_DLQ,
-                    CHECKPOINT_DLQ, CHECKPOINT_Q1_EVENTS, EVENTS_DIR,
-                    EVENT_TIME_FORMAT, MIN_VALID_SPEED_KMH, MAX_VALID_SPEED_KMH,
-                    SPEED_LIMIT_KMH, DEDUP_WATERMARK, UNKNOWN_REGION,
-                    ALERT_POINT_SPEED, ALERT_HARSH_BRAKING)
+from config import (BOOTSTRAP_SERVERS, TOPIC_EVENTS, TOPIC_CATALOG, TOPIC_ALERTS, TOPIC_DLQ, TOPIC_KPIS,
+                    CHECKPOINT_DLQ, CHECKPOINT_Q1_EVENTS, CHECKPOINT_Q2_KPIS, CHECKPOINT_Q3_SUSTAINED,
+                    EVENTS_DIR, EVENT_TIME_FORMAT, MIN_VALID_SPEED_KMH, MAX_VALID_SPEED_KMH,
+                    SPEED_LIMIT_KMH, SUSTAINED_MEAN_KMH, SUSTAINED_MIN_EVENTS,
+                    DEDUP_WATERMARK, UNKNOWN_REGION,
+                    ALERT_POINT_SPEED, ALERT_HARSH_BRAKING, ALERT_SUSTAINED_SPEEDING)
 
 KAFKA_PACKAGE = "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1"
 TS_OUT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"      # e.g. 2026-10-20T10:00:41.028+00:00
@@ -181,6 +182,54 @@ def start_q1(enriched):
             .option("checkpointLocation", str(CHECKPOINT_Q1_EVENTS))
             .start())
 
+def start_q2(enriched):
+    """1-minute tumbling window per region, update mode -> region_kpis_1min."""
+    kpis = (enriched.groupBy(F.window("event_time", "1 minute"), "region")
+            .agg(F.count("*").alias("events"),
+                 F.round(F.avg("speed_kmh"), 1).alias("mean_speed_kmh"),
+                 F.max("speed_kmh").alias("max_speed_kmh"),
+                 F.sum(F.when(F.col("speed_kmh") > SPEED_LIMIT_KMH, 1).otherwise(0)).alias("speeding_events")))
+    out = kpis.select(
+        F.col("region").alias("key"),
+        F.to_json(F.struct(
+            "region",
+            F.date_format("window.start", TS_OUT).alias("window_start"),
+            F.date_format("window.end", TS_OUT).alias("window_end"),
+            "events", "mean_speed_kmh", "max_speed_kmh", "speeding_events")).alias("value"))
+    return (out.writeStream.queryName("q2_kpis").outputMode("update").format("kafka")
+            .option("kafka.bootstrap.servers", BOOTSTRAP_SERVERS)
+            .option("topic", TOPIC_KPIS)
+            .option("checkpointLocation", str(CHECKPOINT_Q2_KPIS))
+            .start())
+
+
+def start_q3(enriched):
+    """5-min windows sliding every minute, per vehicle -> sustained_speeding alert.
+    Append mode: each window is emitted once, when the watermark passes its end."""
+    agg = (enriched.groupBy(F.window("event_time", "5 minutes", "1 minute"), "vehicle_id")
+           .agg(F.count("*").alias("n_events"),
+                F.avg("speed_kmh").alias("mean_speed_kmh"),
+                F.max("region").alias("region"))
+           .filter((F.col("n_events") >= SUSTAINED_MIN_EVENTS) &
+                   (F.col("mean_speed_kmh") > SUSTAINED_MEAN_KMH)))
+    out = agg.select(
+        F.col("vehicle_id").alias("key"),
+        F.to_json(F.struct(
+            F.concat(F.lit(ALERT_SUSTAINED_SPEEDING + ":"), F.col("vehicle_id"), F.lit(":"),
+                     F.date_format("window.end", TS_OUT)).alias("alert_id"),
+            F.lit(ALERT_SUSTAINED_SPEEDING).alias("alert_type"),
+            "vehicle_id", "region",
+            F.date_format("window.end", TS_OUT).alias("event_time"),
+            F.date_format(F.current_timestamp(), TS_OUT).alias("alert_time"),
+            F.struct(F.date_format("window.start", TS_OUT).alias("window_start"),
+                     F.date_format("window.end", TS_OUT).alias("window_end"),
+                     F.round("mean_speed_kmh", 1).alias("mean_speed_kmh"),
+                     "n_events").alias("details"))).alias("value"))
+    return (out.writeStream.queryName("q3_sustained").outputMode("append").format("kafka")
+            .option("kafka.bootstrap.servers", BOOTSTRAP_SERVERS)
+            .option("topic", TOPIC_ALERTS)
+            .option("checkpointLocation", str(CHECKPOINT_Q3_SUSTAINED))
+            .start())
 
 def main():
     spark = build_spark()
@@ -193,7 +242,8 @@ def main():
 
     start_dlq(invalid)
     start_q1(enriched)
-    # next: Q2 (1-min tumbling window), Q3 (5-min sliding window), both from `enriched`
+    start_q2(enriched)
+    start_q3(enriched)
 
     spark.streams.awaitAnyTermination()
 
