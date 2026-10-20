@@ -31,7 +31,7 @@ catalog = {}
 for i in range(1, 41):
     vehicle_id = "V" + str(i).zfill(4)
     vehicles.append(vehicle_id)
-    catalog[vehicle_id] = (regions[i % 5], types[i % 4])
+    catalog[vehicle_id] = (regions[(i - 1) % 5], types[i % 4])
 
 unknown_vehicles = ["V0041", "V0042", "V0043", "V0044", "V0045"]
 
