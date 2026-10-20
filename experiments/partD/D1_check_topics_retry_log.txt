@@ -1,0 +1,479 @@
+(.venv) solene_nds@DESKTOP-1UHHS8H:~/Big-data-and-Framework-Project$ cd ~/Big-data-and-Framework-Project
+deactivate
+uv venv -p 3.11 .venv-airflow
+source .venv-airflow/bin/activate
+uv pip install "apache-airflow==2.9.3" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.3/constraints-3.11.txt"
+uv pip install confluent-kafka==2.5.0
+Using CPython 3.11.17
+Creating virtual environment at: .venv-airflow
+Activate with: source .venv-airflow/bin/activate
+Using Python 3.11.17 environment at: .venv-airflow
+Resolved 138 packages in 1.33s
+      Built dill==0.3.1.1                                                                                                                  Built unicodecsv==0.14.1                                                                                                             Built python-nvd3==0.16.0                                                                                                      Prepared 136 packages in 3.64s
+Installed 138 packages in 102ms
+ + aiohttp==3.9.5
+ + aiosignal==1.3.1
+ + alembic==1.13.2
+ + anyio==4.4.0
+ + apache-airflow==2.9.3
+ + apache-airflow-providers-common-io==1.3.2
+ + apache-airflow-providers-common-sql==1.14.2
+ + apache-airflow-providers-fab==1.2.2
+ + apache-airflow-providers-ftp==3.10.0
+ + apache-airflow-providers-http==4.12.0
+ + apache-airflow-providers-imap==3.6.1
+ + apache-airflow-providers-smtp==1.7.1
+ + apache-airflow-providers-sqlite==3.8.1
+ + apispec==6.6.1
+ + argcomplete==3.4.0
+ + asgiref==3.8.1
+ + attrs==23.2.0
+ + babel==2.15.0
+ + blinker==1.8.2
+ + cachelib==0.9.0
+ + certifi==2024.7.4
+ + cffi==1.16.0
+ + charset-normalizer==3.3.2
+ + click==8.1.7
+ + clickclick==20.10.2
+ + colorama==0.4.6
+ + colorlog==4.8.0
+ + configupdater==3.2
+ + connexion==2.14.2
+ + cron-descriptor==1.4.3
+ + croniter==2.0.5
+ + cryptography==41.0.7
+ + deprecated==1.2.14
+ + dill==0.3.1.1
+ + dnspython==2.6.1
+ + docutils==0.16
+ + email-validator==2.2.0
+ + flask==2.2.5
+ + flask-appbuilder==4.5.0
+ + flask-babel==2.0.0
+ + flask-caching==2.3.0
+ + flask-jwt-extended==4.6.0
+ + flask-limiter==3.7.0
+ + flask-login==0.6.3
+ + flask-session==0.5.0
+ + flask-sqlalchemy==2.5.1
+ + flask-wtf==1.2.1
+ + frozenlist==1.4.1
+ + fsspec==2023.12.2
+ + google-re2==1.1.20240702
+ + googleapis-common-protos==1.63.2
+ + greenlet==3.0.3
+ + grpcio==1.64.1
+ + gunicorn==22.0.0
+ + h11==0.14.0
+ + httpcore==1.0.5
+ + httpx==0.27.0
+ + idna==3.7
+ + importlib-metadata==6.11.0
+ + importlib-resources==6.4.0
+ + inflection==0.5.1
+ + itsdangerous==2.2.0
+ + jinja2==3.1.4
+ + jmespath==0.10.0
+ + jsonschema==4.23.0
+ + jsonschema-specifications==2023.12.1
+ + lazy-object-proxy==1.10.0
+ + limits==3.13.0
+ + linkify-it-py==2.0.3
+ + lockfile==0.12.2
+ + mako==1.3.5
+ + markdown-it-py==3.0.0
+ + markupsafe==2.1.5
+ + marshmallow==3.21.3
+ + marshmallow-oneofschema==3.1.1
+ + marshmallow-sqlalchemy==0.28.2
+ + mdit-py-plugins==0.4.1
+ + mdurl==0.1.2
+ + methodtools==0.4.7
+ + more-itertools==10.3.0
+ + multidict==6.0.5
+ + opentelemetry-api==1.25.0
+ + opentelemetry-exporter-otlp==1.25.0
+ + opentelemetry-exporter-otlp-proto-common==1.25.0
+ + opentelemetry-exporter-otlp-proto-grpc==1.25.0
+ + opentelemetry-exporter-otlp-proto-http==1.25.0
+ + opentelemetry-proto==1.25.0
+ + opentelemetry-sdk==1.25.0
+ + opentelemetry-semantic-conventions==0.46b0
+ + ordered-set==4.1.0
+ + packaging==24.1
+ + pathspec==0.12.1
+ + pendulum==3.0.0
+ + pluggy==1.5.0
+ + prison==0.2.1
+ + protobuf==4.25.3
+ + psutil==6.0.0
+ + pycparser==2.22
+ + pygments==2.18.0
+ + pyjwt==2.8.0
+ + python-daemon==3.0.1
+ + python-dateutil==2.9.0.post0
+ + python-nvd3==0.16.0
+ + python-slugify==8.0.4
+ + pytz==2024.1
+ + pyyaml==6.0.1
+ + referencing==0.35.1
+ + requests==2.31.0
+ + requests-toolbelt==1.0.0
+ + rfc3339-validator==0.1.4
+ + rich==13.7.1
+ + rich-argparse==1.5.2
+ + rpds-py==0.19.0
+ + setproctitle==1.3.3
+ + setuptools==84.2.0
+ + six==1.16.0
+ + sniffio==1.3.1
+ + sqlalchemy==1.4.52
+ + sqlalchemy-jsonfield==1.0.2
+ + sqlalchemy-utils==0.41.2
+ + sqlparse==0.5.0
+ + tabulate==0.9.0
+ + tenacity==8.5.0
+ + termcolor==2.4.0
+ + text-unidecode==1.3
+ + time-machine==2.14.2
+ + typing-extensions==4.12.2
+ + tzdata==2024.1
+ + uc-micro-py==1.0.3
+ + unicodecsv==0.14.1
+ + universal-pathlib==0.2.2
+ + urllib3==2.0.7
+ + werkzeug==2.2.3
+ + wirerope==0.4.7
+ + wrapt==1.16.0
+ + wtforms==3.1.2
+ + yarl==1.9.4
+ + zipp==3.19.2
+Using Python 3.11.17 environment at: .venv-airflow
+Resolved 1 package in 67ms
+Installed 1 package in 9ms
+ + confluent-kafka==2.5.0
+(.venv-airflow) solene_nds@DESKTOP-1UHHS8H:~/Big-data-and-Framework-Project$ echo ".venv-airflow/" >> .gitignore
+(.venv-airflow) solene_nds@DESKTOP-1UHHS8H:~/Big-data-and-Framework-Project$ airflow version
+2.9.3
+(.venv-airflow) solene_nds@DESKTOP-1UHHS8H:~/Big-data-and-Framework-Project$ cd ~/Big-data-and-Framework-Project
+git checkout main && git pull
+git checkout -b feature/airflow-dags
+mkdir -p airflow_dags
+cp /mnt/c/Users/Solene_NDS/Downloads/fleet_daily_pipeline.py airflow_dags/
+cp /mnt/c/Users/Solene_NDS/Downloads/kafka_lag_monitor.py airflow_dags/
+M       .gitignore
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+Already up to date.
+Switched to a new branch 'feature/airflow-dags'
+(.venv-airflow) solene_nds@DESKTOP-1UHHS8H:~/Big-data-and-Framework-Project$ source .venv-airflow/bin/activate
+export AIRFLOW_HOME=~/airflow
+export AIRFLOW__CORE__DAGS_FOLDER=~/Big-data-and-Framework-Project/airflow_dags
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+airflow db migrate
+airflow dags test fleet_daily_pipeline 2026-10-14
+DB: sqlite:////home/solene_nds/airflow/airflow.db
+Performing upgrade to the metadata database sqlite:////home/solene_nds/airflow/airflow.db
+[2026-10-20T15:13:24.498+0200] {migration.py:215} INFO - Context impl SQLiteImpl.
+[2026-10-20T15:13:24.500+0200] {migration.py:218} INFO - Will assume non-transactional DDL.
+[2026-10-20T15:13:24.501+0200] {migration.py:215} INFO - Context impl SQLiteImpl.
+[2026-10-20T15:13:24.501+0200] {migration.py:218} INFO - Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running stamp_revision  -> 686269002441
+Database migrating done!
+/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/utils/dot_renderer.py:29 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-10-20T15:13:26.132+0200] {dagbag.py:545} INFO - Filling up the DagBag from /home/solene_nds/Big-data-and-Framework-Project/airflow_dags
+[2026-10-20T15:13:26.216+0200] {dag.py:4199} INFO - dagrun id: fleet_daily_pipeline
+[2026-10-20T15:13:26.224+0200] {dag.py:4215} INFO - created dagrun <DagRun fleet_daily_pipeline @ 2026-10-14 00:00:00+00:00: manual__2026-10-14T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-10-20T15:13:26.255+0200] {dag.py:4161} INFO - [DAG TEST] starting task_id=wait_for_files map_index=-1
+[2026-10-20T15:13:26.255+0200] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: fleet_daily_pipeline.wait_for_files manual__2026-10-14T00:00:00+00:00 [scheduled]>
+[2026-10-20 15:13:26,309] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fleet_daily_pipeline' AIRFLOW_CTX_TASK_ID='wait_for_files' AIRFLOW_CTX_EXECUTION_DATE='2026-10-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-10-14T00:00:00+00:00'
+[2026-10-20T15:13:26.309+0200] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fleet_daily_pipeline' AIRFLOW_CTX_TASK_ID='wait_for_files' AIRFLOW_CTX_EXECUTION_DATE='2026-10-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-10-14T00:00:00+00:00'
+[2026-10-20T15:13:26.314+0200] {taskinstance.py:430} INFO - ::endgroup::
+[2026-10-20 15:13:26,316] {python.py:75} INFO - Poking callable: <function files_are_ready at 0x73b5d59d19e0>
+[2026-10-20T15:13:26.316+0200] {python.py:75} INFO - Poking callable: <function files_are_ready at 0x73b5d59d19e0>
+/home/solene_nds/Big-data-and-Framework-Project/data/events/event_date=2026-10-14 : 10 Parquet files
+[2026-10-20 15:13:26,318] {base.py:294} INFO - Success criteria met. Exiting.
+[2026-10-20T15:13:26.318+0200] {base.py:294} INFO - Success criteria met. Exiting.
+[2026-10-20T15:13:26.319+0200] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-10-20T15:13:26.322+0200] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=fleet_daily_pipeline, task_id=wait_for_files, run_id=manual__2026-10-14T00:00:00+00:00, execution_date=20261014T000000, start_date=, end_date=20261020T131326
+[2026-10-20T15:13:26.331+0200] {dag.py:4175} INFO - [DAG TEST] end task task_id=wait_for_files map_index=-1
+[2026-10-20T15:13:26.348+0200] {dag.py:4161} INFO - [DAG TEST] starting task_id=check_topics map_index=-1
+[2026-10-20T15:13:26.348+0200] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [scheduled]>
+[2026-10-20 15:13:26,370] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fleet_daily_pipeline' AIRFLOW_CTX_TASK_ID='check_topics' AIRFLOW_CTX_EXECUTION_DATE='2026-10-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-10-14T00:00:00+00:00'
+[2026-10-20T15:13:26.370+0200] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fleet_daily_pipeline' AIRFLOW_CTX_TASK_ID='check_topics' AIRFLOW_CTX_EXECUTION_DATE='2026-10-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-10-14T00:00:00+00:00'
+[2026-10-20T15:13:26.371+0200] {taskinstance.py:430} INFO - ::endgroup::
+%3|1792502006.422|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv4#127.0.0.1:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1792502007.422|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv4#127.0.0.1:9092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+[2026-10-20T15:13:36.421+0200] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-10-20 15:13:36,422] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/airflow_dags/fleet_daily_pipeline.py", line 86, in check_topics
+    existing = admin.list_topics(timeout=10).topics
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/confluent_kafka/admin/__init__.py", line 619, in list_topics
+    return super(AdminClient, self).list_topics(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+[2026-10-20T15:13:36.422+0200] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/airflow_dags/fleet_daily_pipeline.py", line 86, in check_topics
+    existing = admin.list_topics(timeout=10).topics
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/confluent_kafka/admin/__init__.py", line 619, in list_topics
+    return super(AdminClient, self).list_topics(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+[2026-10-20T15:13:36.437+0200] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=fleet_daily_pipeline, task_id=check_topics, run_id=manual__2026-10-14T00:00:00+00:00, execution_date=20261014T000000, start_date=, end_date=20261020T131336
+[2026-10-20T15:13:36.449+0200] {dag.py:2925} ERROR - Task failed; ti=<TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>
+Traceback (most recent call last):
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/dag.py", line 2923, in test
+    _run_task(ti=ti, inline_trigger=not triggerer_running, session=session)
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/dag.py", line 4165, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger)
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/utils/session.py", line 76, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2479, in _run_raw_task
+    self._execute_task_with_callbacks(context, test_mode, session=session)
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2676, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2701, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/airflow_dags/fleet_daily_pipeline.py", line 86, in check_topics
+    existing = admin.list_topics(timeout=10).topics
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/confluent_kafka/admin/__init__.py", line 619, in list_topics
+    return super(AdminClient, self).list_topics(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+[2026-10-20T15:13:36.465+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:37.511+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:38.536+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:39.561+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:40.588+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:41.611+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:42.641+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:43.665+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:44.688+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:45.715+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:46.741+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:47.768+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:48.798+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:49.813+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:50.839+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:51.864+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:52.883+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:53.907+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:54.930+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:55.945+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:56.965+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:57.987+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:13:59.017+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:00.040+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:01.056+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:02.085+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:03.108+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:04.130+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:05.155+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:06.184+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:07.212+0200] {dag.py:4161} INFO - [DAG TEST] starting task_id=check_topics map_index=-1
+[2026-10-20T15:14:07.212+0200] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [scheduled]>
+[2026-10-20 15:14:07,222] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fleet_daily_pipeline' AIRFLOW_CTX_TASK_ID='check_topics' AIRFLOW_CTX_EXECUTION_DATE='2026-10-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-10-14T00:00:00+00:00'
+[2026-10-20T15:14:07.222+0200] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='fleet_daily_pipeline' AIRFLOW_CTX_TASK_ID='check_topics' AIRFLOW_CTX_EXECUTION_DATE='2026-10-14T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-10-14T00:00:00+00:00'
+[2026-10-20T15:14:07.222+0200] {taskinstance.py:430} INFO - ::endgroup::
+%3|1792502047.223|FAIL|rdkafka#producer-2| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv4#127.0.0.1:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1792502048.225|FAIL|rdkafka#producer-2| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Connect to ipv4#127.0.0.1:9092 failed: Connection refused (after 1ms in state CONNECT, 1 identical error(s) suppressed)
+[2026-10-20T15:14:17.224+0200] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-10-20 15:14:17,225] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/airflow_dags/fleet_daily_pipeline.py", line 86, in check_topics
+    existing = admin.list_topics(timeout=10).topics
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/confluent_kafka/admin/__init__.py", line 619, in list_topics
+    return super(AdminClient, self).list_topics(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+[2026-10-20T15:14:17.225+0200] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/airflow_dags/fleet_daily_pipeline.py", line 86, in check_topics
+    existing = admin.list_topics(timeout=10).topics
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/confluent_kafka/admin/__init__.py", line 619, in list_topics
+    return super(AdminClient, self).list_topics(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+[2026-10-20T15:14:17.229+0200] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=fleet_daily_pipeline, task_id=check_topics, run_id=manual__2026-10-14T00:00:00+00:00, execution_date=20261014T000000, start_date=, end_date=20261020T131417
+[2026-10-20T15:14:17.271+0200] {dag.py:2925} ERROR - Task failed; ti=<TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>
+Traceback (most recent call last):
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/dag.py", line 2923, in test
+    _run_task(ti=ti, inline_trigger=not triggerer_running, session=session)
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/dag.py", line 4165, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger)
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/utils/session.py", line 76, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2479, in _run_raw_task
+    self._execute_task_with_callbacks(context, test_mode, session=session)
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2676, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2701, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/airflow_dags/fleet_daily_pipeline.py", line 86, in check_topics
+    existing = admin.list_topics(timeout=10).topics
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/solene_nds/Big-data-and-Framework-Project/.venv-airflow/lib/python3.11/site-packages/confluent_kafka/admin/__init__.py", line 619, in list_topics
+    return super(AdminClient, self).list_topics(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cimpl.KafkaException: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+[2026-10-20T15:14:17.287+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:18.313+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:19.338+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:20.359+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:21.389+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:22.413+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:23.440+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:24.466+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:25.489+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:26.511+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:27.537+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:28.560+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:29.590+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:30.617+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:31.643+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:32.667+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:33.692+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:34.718+0200] {dag.py:2916} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: fleet_daily_pipeline.choose_path manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.check_topics manual__2026-10-14T00:00:00+00:00 [up_for_retry]>, <TaskInstance: fleet_daily_pipeline.quality_job manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.publish_quality_alert manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.run_report manual__2026-10-14T00:00:00+00:00 [None]>, <TaskInstance: fleet_daily_pipeline.end manual__2026-10-14T00:00:00+00:00 [None]>}
+[2026-10-20T15:14:35.746+0200] {dag.py:2916} WARNING - No t
