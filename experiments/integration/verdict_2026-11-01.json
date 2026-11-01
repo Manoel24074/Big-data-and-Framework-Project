@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-01",
+  "passed": true,
+  "rows": 29587,
+  "duplicated_event_ids": 0,
+  "unknown_region_pct": 0.0,
+  "thresholds": {
+    "min_rows": 1000,
+    "max_duplicate_pct": 0.5,
+    "max_unknown_pct": 5.0
+  },
+  "reasons": [],
+  "generated_at": "2026-11-01T13:13:51.130471+00:00"
+}

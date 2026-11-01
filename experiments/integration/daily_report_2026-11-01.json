@@ -1,0 +1,375 @@
+{
+  "report_date": "2026-11-01",
+  "generated_at": "2026-11-01T13:14:09.803457+00:00",
+  "per_region": [
+    {
+      "region": "Lille",
+      "events": 5837,
+      "mean_speed_kmh": 54.1,
+      "max_speed_kmh": 159.9,
+      "speeding_events": 87,
+      "harsh_braking_events": 77
+    },
+    {
+      "region": "Lyon",
+      "events": 5985,
+      "mean_speed_kmh": 55.3,
+      "max_speed_kmh": 159.1,
+      "speeding_events": 89,
+      "harsh_braking_events": 95
+    },
+    {
+      "region": "Marseille",
+      "events": 5961,
+      "mean_speed_kmh": 53.4,
+      "max_speed_kmh": 158.6,
+      "speeding_events": 86,
+      "harsh_braking_events": 102
+    },
+    {
+      "region": "Paris",
+      "events": 5909,
+      "mean_speed_kmh": 54.3,
+      "max_speed_kmh": 158.6,
+      "speeding_events": 86,
+      "harsh_braking_events": 84
+    },
+    {
+      "region": "Toulouse",
+      "events": 5895,
+      "mean_speed_kmh": 58.3,
+      "max_speed_kmh": 158.9,
+      "speeding_events": 103,
+      "harsh_braking_events": 93
+    }
+  ],
+  "per_vehicle": [
+    {
+      "vehicle_id": "V0001",
+      "events": 718,
+      "mean_speed_kmh": 53.1,
+      "max_speed_kmh": 155.4,
+      "speeding_events": 8,
+      "harsh_braking_events": 11
+    },
+    {
+      "vehicle_id": "V0002",
+      "events": 712,
+      "mean_speed_kmh": 54.7,
+      "max_speed_kmh": 157.1,
+      "speeding_events": 12,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0003",
+      "events": 735,
+      "mean_speed_kmh": 53.3,
+      "max_speed_kmh": 158.6,
+      "speeding_events": 12,
+      "harsh_braking_events": 15
+    },
+    {
+      "vehicle_id": "V0004",
+      "events": 716,
+      "mean_speed_kmh": 53.7,
+      "max_speed_kmh": 155.2,
+      "speeding_events": 12,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0005",
+      "events": 747,
+      "mean_speed_kmh": 53.6,
+      "max_speed_kmh": 157.8,
+      "speeding_events": 14,
+      "harsh_braking_events": 12
+    },
+    {
+      "vehicle_id": "V0006",
+      "events": 780,
+      "mean_speed_kmh": 53.5,
+      "max_speed_kmh": 157.6,
+      "speeding_events": 9,
+      "harsh_braking_events": 9
+    },
+    {
+      "vehicle_id": "V0007",
+      "events": 702,
+      "mean_speed_kmh": 68.4,
+      "max_speed_kmh": 155.1,
+      "speeding_events": 10,
+      "harsh_braking_events": 12
+    },
+    {
+      "vehicle_id": "V0008",
+      "events": 682,
+      "mean_speed_kmh": 53.8,
+      "max_speed_kmh": 157.0,
+      "speeding_events": 8,
+      "harsh_braking_events": 9
+    },
+    {
+      "vehicle_id": "V0009",
+      "events": 746,
+      "mean_speed_kmh": 52.5,
+      "max_speed_kmh": 157.1,
+      "speeding_events": 6,
+      "harsh_braking_events": 8
+    },
+    {
+      "vehicle_id": "V0010",
+      "events": 724,
+      "mean_speed_kmh": 55.5,
+      "max_speed_kmh": 155.9,
+      "speeding_events": 13,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0011",
+      "events": 717,
+      "mean_speed_kmh": 53.6,
+      "max_speed_kmh": 146.7,
+      "speeding_events": 8,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0012",
+      "events": 792,
+      "mean_speed_kmh": 52.6,
+      "max_speed_kmh": 158.8,
+      "speeding_events": 9,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0013",
+      "events": 746,
+      "mean_speed_kmh": 52.7,
+      "max_speed_kmh": 154.7,
+      "speeding_events": 11,
+      "harsh_braking_events": 12
+    },
+    {
+      "vehicle_id": "V0014",
+      "events": 736,
+      "mean_speed_kmh": 55.7,
+      "max_speed_kmh": 155.8,
+      "speeding_events": 15,
+      "harsh_braking_events": 7
+    },
+    {
+      "vehicle_id": "V0015",
+      "events": 748,
+      "mean_speed_kmh": 73.4,
+      "max_speed_kmh": 158.9,
+      "speeding_events": 19,
+      "harsh_braking_events": 12
+    },
+    {
+      "vehicle_id": "V0016",
+      "events": 743,
+      "mean_speed_kmh": 53.9,
+      "max_speed_kmh": 157.0,
+      "speeding_events": 9,
+      "harsh_braking_events": 8
+    },
+    {
+      "vehicle_id": "V0017",
+      "events": 823,
+      "mean_speed_kmh": 53.6,
+      "max_speed_kmh": 151.0,
+      "speeding_events": 15,
+      "harsh_braking_events": 18
+    },
+    {
+      "vehicle_id": "V0018",
+      "events": 827,
+      "mean_speed_kmh": 54.9,
+      "max_speed_kmh": 157.7,
+      "speeding_events": 15,
+      "harsh_braking_events": 11
+    },
+    {
+      "vehicle_id": "V0019",
+      "events": 699,
+      "mean_speed_kmh": 54.8,
+      "max_speed_kmh": 158.9,
+      "speeding_events": 13,
+      "harsh_braking_events": 8
+    },
+    {
+      "vehicle_id": "V0020",
+      "events": 755,
+      "mean_speed_kmh": 54.0,
+      "max_speed_kmh": 158.3,
+      "speeding_events": 13,
+      "harsh_braking_events": 9
+    },
+    {
+      "vehicle_id": "V0021",
+      "events": 745,
+      "mean_speed_kmh": 52.3,
+      "max_speed_kmh": 151.1,
+      "speeding_events": 6,
+      "harsh_braking_events": 15
+    },
+    {
+      "vehicle_id": "V0022",
+      "events": 730,
+      "mean_speed_kmh": 54.2,
+      "max_speed_kmh": 158.6,
+      "speeding_events": 12,
+      "harsh_braking_events": 12
+    },
+    {
+      "vehicle_id": "V0023",
+      "events": 742,
+      "mean_speed_kmh": 53.5,
+      "max_speed_kmh": 158.3,
+      "speeding_events": 11,
+      "harsh_braking_events": 7
+    },
+    {
+      "vehicle_id": "V0024",
+      "events": 716,
+      "mean_speed_kmh": 54.0,
+      "max_speed_kmh": 158.6,
+      "speeding_events": 11,
+      "harsh_braking_events": 10
+    },
+    {
+      "vehicle_id": "V0025",
+      "events": 729,
+      "mean_speed_kmh": 54.5,
+      "max_speed_kmh": 157.3,
+      "speeding_events": 14,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0026",
+      "events": 731,
+      "mean_speed_kmh": 54.6,
+      "max_speed_kmh": 156.3,
+      "speeding_events": 12,
+      "harsh_braking_events": 14
+    },
+    {
+      "vehicle_id": "V0027",
+      "events": 725,
+      "mean_speed_kmh": 53.9,
+      "max_speed_kmh": 159.1,
+      "speeding_events": 13,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0028",
+      "events": 746,
+      "mean_speed_kmh": 53.1,
+      "max_speed_kmh": 157.2,
+      "speeding_events": 5,
+      "harsh_braking_events": 18
+    },
+    {
+      "vehicle_id": "V0029",
+      "events": 749,
+      "mean_speed_kmh": 54.5,
+      "max_speed_kmh": 159.9,
+      "speeding_events": 11,
+      "harsh_braking_events": 9
+    },
+    {
+      "vehicle_id": "V0030",
+      "events": 711,
+      "mean_speed_kmh": 68.4,
+      "max_speed_kmh": 153.5,
+      "speeding_events": 7,
+      "harsh_braking_events": 10
+    },
+    {
+      "vehicle_id": "V0031",
+      "events": 735,
+      "mean_speed_kmh": 56.6,
+      "max_speed_kmh": 158.6,
+      "speeding_events": 18,
+      "harsh_braking_events": 9
+    },
+    {
+      "vehicle_id": "V0032",
+      "events": 738,
+      "mean_speed_kmh": 52.8,
+      "max_speed_kmh": 154.5,
+      "speeding_events": 10,
+      "harsh_braking_events": 6
+    },
+    {
+      "vehicle_id": "V0033",
+      "events": 738,
+      "mean_speed_kmh": 52.6,
+      "max_speed_kmh": 153.3,
+      "speeding_events": 11,
+      "harsh_braking_events": 15
+    },
+    {
+      "vehicle_id": "V0034",
+      "events": 764,
+      "mean_speed_kmh": 53.3,
+      "max_speed_kmh": 159.8,
+      "speeding_events": 13,
+      "harsh_braking_events": 9
+    },
+    {
+      "vehicle_id": "V0035",
+      "events": 732,
+      "mean_speed_kmh": 53.6,
+      "max_speed_kmh": 157.1,
+      "speeding_events": 15,
+      "harsh_braking_events": 11
+    },
+    {
+      "vehicle_id": "V0036",
+      "events": 740,
+      "mean_speed_kmh": 56.5,
+      "max_speed_kmh": 157.7,
+      "speeding_events": 16,
+      "harsh_braking_events": 5
+    },
+    {
+      "vehicle_id": "V0037",
+      "events": 763,
+      "mean_speed_kmh": 53.2,
+      "max_speed_kmh": 158.2,
+      "speeding_events": 8,
+      "harsh_braking_events": 8
+    },
+    {
+      "vehicle_id": "V0038",
+      "events": 745,
+      "mean_speed_kmh": 53.1,
+      "max_speed_kmh": 157.1,
+      "speeding_events": 13,
+      "harsh_braking_events": 15
+    },
+    {
+      "vehicle_id": "V0039",
+      "events": 711,
+      "mean_speed_kmh": 54.6,
+      "max_speed_kmh": 157.7,
+      "speeding_events": 6,
+      "harsh_braking_events": 13
+    },
+    {
+      "vehicle_id": "V0040",
+      "events": 749,
+      "mean_speed_kmh": 53.5,
+      "max_speed_kmh": 155.9,
+      "speeding_events": 8,
+      "harsh_braking_events": 13
+    }
+  ],
+  "worst_vehicles": [
+    "V0017",
+    "V0015",
+    "V0038",
+    "V0003",
+    "V0031"
+  ]
+}
