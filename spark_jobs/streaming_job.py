@@ -30,6 +30,13 @@ from config import (BOOTSTRAP_SERVERS, TOPIC_EVENTS, TOPIC_CATALOG, TOPIC_ALERTS
                     ALERT_POINT_SPEED, ALERT_HARSH_BRAKING, ALERT_SUSTAINED_SPEEDING)
 
 KAFKA_PACKAGE = "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1"
+
+# Part E (performance study): two settings can be changed at launch, without editing the code.
+#   TRIGGER=2 python spark_jobs/streaming_job.py                     -> Query 1 every 2 seconds
+#   MAX_OFFSETS_PER_TRIGGER=300 python spark_jobs/streaming_job.py   -> at most 300 Kafka messages per batch
+# Without them, the job behaves as before: Query 1 every 10 seconds, no limit per batch.
+TRIGGER_SECONDS = os.environ.get("TRIGGER", "10")
+MAX_OFFSETS_PER_TRIGGER = os.environ.get("MAX_OFFSETS_PER_TRIGGER")
 TS_OUT = "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"      # e.g. 2026-10-20T10:00:41.028+00:00
 
 SCHEMA = StructType([
@@ -68,11 +75,13 @@ def build_spark():
 
 
 def read_raw(spark):
-    return (spark.readStream.format("kafka")
-            .option("kafka.bootstrap.servers", BOOTSTRAP_SERVERS)
-            .option("subscribe", TOPIC_EVENTS)
-            .option("startingOffsets", "earliest")
-            .load()
+    reader = (spark.readStream.format("kafka")
+              .option("kafka.bootstrap.servers", BOOTSTRAP_SERVERS)
+              .option("subscribe", TOPIC_EVENTS)
+              .option("startingOffsets", "earliest"))
+    if MAX_OFFSETS_PER_TRIGGER:   # Part E: limit the number of Kafka messages read per batch
+        reader = reader.option("maxOffsetsPerTrigger", MAX_OFFSETS_PER_TRIGGER)
+    return (reader.load()
             .select(F.col("value").cast("string").alias("raw_value"),
                     F.col("partition").alias("kafka_partition"),
                     F.col("offset").alias("kafka_offset")))
@@ -178,7 +187,7 @@ def process_batch(batch_df, batch_id):
 def start_q1(enriched):
     return (enriched.writeStream.queryName("q1_events")
             .foreachBatch(process_batch)
-            .trigger(processingTime="10 seconds")
+            .trigger(processingTime=TRIGGER_SECONDS + " seconds")   # Part E: TRIGGER variable
             .option("checkpointLocation", str(CHECKPOINT_Q1_EVENTS))
             .start())
 
@@ -234,6 +243,8 @@ def start_q3(enriched):
 def main():
     spark = build_spark()
     spark.sparkContext.setLogLevel("WARN")
+    print(f"settings: Query 1 trigger = {TRIGGER_SECONDS} s, "
+          f"maxOffsetsPerTrigger = {MAX_OFFSETS_PER_TRIGGER or 'none'}", flush=True)
 
     parsed = classify(read_raw(spark))
     valid = parsed.filter(F.col("reason").isNull())

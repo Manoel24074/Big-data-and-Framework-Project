@@ -1,0 +1,2 @@
+lag per partition: {'0': 93, '1': 103, '2': 79} total: 275
+lag 275 <= 500 : no alert

@@ -1,0 +1,17 @@
+run dd8ea9e5: streaming ~20 events/s (hot vehicle: False, unknown vehicles: False). Ctrl+C to stop.
+sustained speeding episode started for V0032
+sustained speeding episode started for V0040
+sustained speeding episode started for V0013
+sustained speeding episode started for V0025
+sustained speeding episode started for V0026
+sustained speeding episode started for V0016
+sustained speeding episode started for V0003
+%6|1793978308.777|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/1: Disconnected (after 2082170ms in state UP)
+%6|1793978309.423|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/1: Disconnected while requesting ApiVersion: might be caused by incorrect security.protocol configuration (connecting to a SSL listener?) or broker version is < 0.10 (see api.version.request) (after 1ms in state APIVERSION_QUERY)
+%6|1793978309.585|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/1: Disconnected while requesting ApiVersion: might be caused by incorrect security.protocol configuration (connecting to a SSL listener?) or broker version is < 0.10 (see api.version.request) (after 1ms in state APIVERSION_QUERY, 1 identical error(s) suppressed)
+%3|1793978315.158|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/1: Connect to ipv4#127.0.0.1:9092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1793978345.156|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/1: Connect to ipv4#127.0.0.1:9092 failed: Connection refused (after 0ms in state CONNECT, 3 identical error(s) suppressed)
+%6|1793978372.467|FAIL|rdkafka#producer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/1: Disconnected while requesting ApiVersion: might be caused by incorrect security.protocol configuration (connecting to a SSL listener?) or broker version is < 0.10 (see api.version.request) (after 0ms in state APIVERSION_QUERY)
+sustained speeding episode started for V0001
+sustained speeding episode started for V0039
+sustained speeding episode started for V0038
