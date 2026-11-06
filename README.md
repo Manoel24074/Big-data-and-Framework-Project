@@ -8,13 +8,16 @@ Only the Kafka broker runs in Docker (`docker compose up`, as in the provided ma
 from two Python virtual environments, as the subject suggests. Message schemas, topics and file formats are in
 [`docs/CONTRACTS.md`](docs/CONTRACTS.md); the provided simulator documentation is in `docs/STARTER_README.md`.
 
+The report (PDF, design choices and results of every part) is
+[`NDAH-SEKOU_DE-SOUZA_capstone_report.pdf`](NDAH-SEKOU_DE-SOUZA_capstone_report.pdf).
+
 ```
 producers/       catalog publisher (Part A) and the provided telemetry simulator
 consumers/       alerts notifier (Part A)
 spark_jobs/      streaming_job.py (Part B); quality_job, daily_report_job, skew_1/2/3 (Part C)
 airflow_dags/    fleet_daily_pipeline, kafka_lag_monitor (Part D)
 scripts/         topic creation, test alerts
-tools/           fake Parquet generator (to test the batch jobs without the streaming job)
+tools/           fake Parquet generator (Part C), counting and latency scripts (Part E)
 experiments/     evidence: screenshots and logs for each part
 docs/            CONTRACTS.md (interfaces), report sources
 config.py        shared constants (topics, paths, thresholds)
@@ -91,7 +94,9 @@ spark-submit spark_jobs/daily_report_job.py $D    # -> data/reports/daily_report
 spark-submit spark_jobs/daily_report_job.py $D explain     # shows partition pruning
 ```
 Skew study (C.3): `python tools/generate_fake_events.py 2026-10-15 500000 hot`, then
-`spark-submit spark_jobs/skew_1_normal.py 2026-10-15`, `skew_2_salting.py`, `skew_3_aqe.py` (compare in the Spark UI, http://localhost:4040).
+`spark-submit spark_jobs/skew_1_normal.py 2026-10-15`, then the same with `spark_jobs/skew_2_salting.py` and
+`spark_jobs/skew_3_aqe.py` (compare the aggregation stage in the Spark UI, http://localhost:4040; each script keeps
+the UI open for 5 minutes).
 
 Without the streaming job, fake days can be generated:
 `python tools/generate_fake_events.py 2026-10-14 50000` (good day) and `... 2026-10-13 500` (too small: the quality gate fails).
@@ -116,7 +121,28 @@ airflow dags test kafka_lag_monitor 2026-10-20         # lag of group alerts-not
 The logical date must be **after** the DAGs' `start_date` (2026-10-01), otherwise nothing runs.
 Optional UI: `airflow standalone` (http://localhost:8080, admin password in `~/airflow/standalone_admin_password.txt`) - not tested.
 
-## 7. Troubleshooting
+## 7. Experiments and performance study (Part E)
+
+The platform of section 4 must be running. Hypotheses, results and logs are in `experiments/partE/`.
+Run the two measurement scripts from the repo root with `.venv` active:
+```bash
+export PYTHONPATH=$PWD
+python tools/count_e1.py            # valid events in Kafka vs Parquet: duplicates, late (> 2 min) and really lost events, duplicated alerts
+python tools/measure_latency.py 3   # median, p95 and max of alert_time - event_time for the point alerts of the last 3 minutes
+```
+How each experiment was run:
+* **E1** (streaming job crash): `kill -9` on the Spark process, wait about 10 minutes, restart `streaming_job.py`, then `count_e1.py`.
+* **E2** (slow consumer): stop the notifier with Ctrl+C, run `airflow dags test kafka_lag_monitor <date>` every few minutes, restart the notifier.
+* **E3** (broker outage): `docker stop capstone-kafka`, wait 60 s, `docker start capstone-kafka`; restart the streaming job if it stopped, then `count_e1.py`.
+* **E4** (burst): restart the simulator with `--rate 200`.
+
+The streaming job reads two optional settings at launch (default: 10-second trigger, no limit):
+```bash
+TRIGGER=2 python spark_jobs/streaming_job.py                              # trigger of Query 1, in seconds
+TRIGGER=2 MAX_OFFSETS_PER_TRIGGER=300 python spark_jobs/streaming_job.py  # also limits the messages read per batch
+```
+
+## 8. Troubleshooting
 
 * **`Broker may not be available` / cannot connect to 9092**: Docker is not running or the broker is still starting (wait 15 s, `docker ps`).
 * **Port 9092 already used** (another Kafka container): `capstone-kafka` shows `9092/tcp` instead of `0.0.0.0:9092->9092/tcp`. Run `docker stop <other>`, then `docker compose down && docker compose up -d`.
@@ -124,7 +150,7 @@ Optional UI: `airflow standalone` (http://localhost:8080, admin password in `~/a
 * **`getSubject is not supported`**: Java is too recent. Use Java 17 (`java -version`).
 * **DAG task exits with code 127**: `.venv` is missing or has no PySpark (the DAGs run `spark-submit` from it).
 
-## 8. Native Windows (PowerShell) - streaming job and Kafka scripts only
+## 9. Native Windows (PowerShell) - streaming job and Kafka scripts only
 
 Airflow and the shell snippets above need WSL2/Linux. The Spark streaming job and the Kafka scripts were also run natively on Windows 11:
 
