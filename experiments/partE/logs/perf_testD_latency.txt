@@ -1,0 +1,2 @@
+point alerts in the last 2.0 minutes: 255
+latency (s): median 104.16 | p95 142.31 | max 148.7

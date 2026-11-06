@@ -1,0 +1,11 @@
+=== Parquet ===
+valid distinct events sent to Kafka : 39500
+rows in Parquet                      : 38924
+distinct event_id in Parquet         : 38924
+duplicated rows in Parquet           : 0
+missing, late > 2 min (watermark)    : 576
+missing, really lost                 : 0
+=== Alerts ===
+harsh_braking : total 553 | distinct 553 | duplicates 0
+point_speed : total 597 | distinct 597 | duplicates 0
+sustained_speeding : total 8 | distinct 8 | duplicates 0

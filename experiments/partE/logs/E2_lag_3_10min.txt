@@ -1,0 +1,2 @@
+lag per partition: {'0': 243, '1': 274, '2': 197} total: 714
+consumer_lag_high alert published: {'alert_id': 'consumer_lag_high:alerts-notifier:2026-11-06T15:07:31.114+00:00', 'alert_type': 'consumer_lag_high', 'vehicle_id': None, 'region': None, 'event_time': None, 'alert_time': '2026-11-06T15:07:31.114+00:00', 'details': {'group': 'alerts-notifier', 'total_lag': 714, 'lag_per_partition': {'0': 243, '1': 274, '2': 197}, 'threshold': 500}}
